@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ecosistema/perfil.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Gallina"
+rol = 1
+vista = 8
+campo = 240
+oido = 7
+memoria = 2
+ritmo = 1
+distancia = 3.2
+curiosidad = 50
+valor = 36
+sociabilidad = 76
+ayuda = 0

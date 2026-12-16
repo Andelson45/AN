@@ -1,0 +1,178 @@
+[
+  {
+    "id": "Ada_siempre",
+    "voz": "Ada",
+    "condicion": "siempre",
+    "texto": "¿Vienes al mercado?",
+    "pregunta": "¿A qué hora?",
+    "respuesta": "Al mediodía, junto a la fuente."
+  },
+  {
+    "id": "Ada_mañana",
+    "voz": "Ada",
+    "condicion": "mañana",
+    "texto": "Abrimos temprano. Hoy llegó la fruta.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_noche",
+    "voz": "Ada",
+    "condicion": "noche",
+    "texto": "Ya estoy cerrando el puesto.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_lluvia",
+    "voz": "Ada",
+    "condicion": "lluvia",
+    "texto": "Puedes esperar aquí hasta que escampe.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_confianza",
+    "voz": "Ada",
+    "condicion": "confianza",
+    "texto": "Te guardé lo mejor de la cosecha.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_auxilio",
+    "voz": "Ada",
+    "condicion": "auxilio",
+    "texto": "Gracias por ayudarme cuando me sentía mal.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_miedo",
+    "voz": "Ada",
+    "condicion": "miedo",
+    "texto": "Oí un ruido en la plaza. ¿Lo oíste también?",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_herido",
+    "voz": "Ada",
+    "condicion": "herido",
+    "texto": "Necesito ayuda para llegar a casa.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_guerra",
+    "voz": "Ada",
+    "condicion": "guerra",
+    "texto": "Han cerrado el paso. El mercado se queda sin suministros.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_disputa",
+    "voz": "Ada",
+    "condicion": "disputa",
+    "texto": "Los dos pueblos siguen discutiendo por el puente.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Ada_tregua",
+    "voz": "Ada",
+    "condicion": "tregua",
+    "texto": "Volvieron a abrir el camino. Ya podemos cruzar.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_siempre",
+    "voz": "Leo",
+    "condicion": "siempre",
+    "texto": "¿Vienes al mercado?",
+    "pregunta": "¿A qué hora?",
+    "respuesta": "Al mediodía, junto a la fuente."
+  },
+  {
+    "id": "Leo_mañana",
+    "voz": "Leo",
+    "condicion": "mañana",
+    "texto": "Abrimos temprano. Hoy llegó la fruta.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_noche",
+    "voz": "Leo",
+    "condicion": "noche",
+    "texto": "Ya estoy cerrando el puesto.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_lluvia",
+    "voz": "Leo",
+    "condicion": "lluvia",
+    "texto": "Puedes esperar aquí hasta que escampe.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_confianza",
+    "voz": "Leo",
+    "condicion": "confianza",
+    "texto": "Te guardé lo mejor de la cosecha.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_auxilio",
+    "voz": "Leo",
+    "condicion": "auxilio",
+    "texto": "Gracias por ayudarme cuando me sentía mal.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_miedo",
+    "voz": "Leo",
+    "condicion": "miedo",
+    "texto": "Oí un ruido en la plaza. ¿Lo oíste también?",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_herido",
+    "voz": "Leo",
+    "condicion": "herido",
+    "texto": "Necesito ayuda para llegar a casa.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_guerra",
+    "voz": "Leo",
+    "condicion": "guerra",
+    "texto": "Han cerrado el paso. El mercado se queda sin suministros.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_disputa",
+    "voz": "Leo",
+    "condicion": "disputa",
+    "texto": "Los dos pueblos siguen discutiendo por el puente.",
+    "pregunta": "",
+    "respuesta": ""
+  },
+  {
+    "id": "Leo_tregua",
+    "voz": "Leo",
+    "condicion": "tregua",
+    "texto": "Volvieron a abrir el camino. Ya podemos cruzar.",
+    "pregunta": "",
+    "respuesta": ""
+  }
+]

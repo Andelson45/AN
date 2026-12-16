@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ecosistema/perfil.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Mensajero"
+rol = 0
+vista = 18
+campo = 210
+oido = 12
+memoria = 6
+ritmo = 1.12
+distancia = 3
+curiosidad = 80
+valor = 73
+sociabilidad = 95
+ayuda = 75

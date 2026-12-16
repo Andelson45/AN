@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ecosistema/perfil.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nombre = "Alba"
+rol = 0
+vista = 13
+campo = 200
+oido = 8
+memoria = 5
+ritmo = 1
+distancia = 3
+curiosidad = 48
+valor = 57
+sociabilidad = 85
+ayuda = 50
