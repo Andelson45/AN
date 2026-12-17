@@ -52,7 +52,9 @@ func evaluate(a:Dictionary,elapsed:float)->void:
   var k=str(int(float(engine.state.minute)/360.0)%4)+":"+a.action
   h[k]=minf(100.0,float(h.get(k,0))+elapsed/60.0)
   if h.size()>16:h.erase(h.keys()[0])
+ # Los árboles pueden asumir el control mediante una opción explícita.
  if not db().bindings.has(a.id):return
+ if not a.get("tree_overrides_safety",false) and (a.reason.begins_with("riesgo reciente") or a.reason.begins_with("confianza")):return
  var tree:Dictionary=db().trees.get(db().bindings[a.id],{})
  if tree.is_empty():return
  var plan=[];var budget=[48]
@@ -64,3 +66,4 @@ func on_event(e:Dictionary)->void:
   var a:Dictionary=engine.agent(e.actor)
   if not a.is_empty():
    engine.service("mind").learn(a.id,str(e.kind),-0.3 if e.kind in ["attack","theft"] else 0.4)
+

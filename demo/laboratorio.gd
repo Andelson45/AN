@@ -76,6 +76,7 @@ func _ui()->void:
  var title=VBoxContainer.new();title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;head.add_child(title)
  title.add_child(_label("MOTOR VIVO  /  UNIVERSAL",24,Color("#e5c28b")))
  title.add_child(_label("Laboratorio interactivo · 30 módulos · estado compartido 2D / 3D",13,Color("#8cb3ab")))
+ _button(head,"Memoria",_memoria)
  button_mode=_button(head,"Cambiar a 3D",_toggle)
  _button(head,"Región remota",_shift)
  _button(head,"Terreno",func():get_tree().change_scene_to_file("res://demo/terreno.tscn"))
@@ -132,6 +133,11 @@ func _log(s:String)->void:
  if is_instance_valid(console):console.append_text(s+"\n")
 func _event(e:Dictionary)->void:
  if e.kind in ["gather","birth","tax","adoption","skill_level","attack"]: _log("Evento "+e.kind+" · "+e.actor+" · "+str(e.details))
+func _memoria():
+ if not has_node("Memoria"):
+  var trial=preload("memoria.gd").new()
+  trial.name="Memoria"
+  add_child(trial)
 func _remember()->void:
  var e:Dictionary=m.publish("aid","player","Valle",["iris"],{"description":"Ayudaste a reparar el molino"})
  _log("Iris: "+m.service("dialogue").speak("iris","player","recuerdo",e.id).text)
@@ -157,3 +163,4 @@ func _smoke()->void:
  await get_tree().create_timer(.6).timeout
  print("DEMO SMOKE OK ",m.metrics())
  get_tree().quit()
+

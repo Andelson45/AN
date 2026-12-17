@@ -1,12 +1,12 @@
-# Motor Vivo Universal 1.0.0
+# Motor Vivo Universal 1.1.0 · Memoria
 
 Complemento modular en GDScript para simular agentes en Godot. Esta edición pública incluye una escena de laboratorio, ejemplos con figuras sencillas y pruebas reproducibles. Funciona localmente.
 
-El perfil RPG reúne 30 módulos. Incluye gestión de recursos, misiones, inventario y economía. Pulsa **Terreno** para explorar la segunda escena de ejemplo.
+Esta variante amplía la versión 1.0 con memoria adaptativa. Abre **Memoria**, pulsa **Hurto** dos veces y observa la decisión de Iris. Prueba **Sin guardia** y **Pasar 9 horas** para comparar los destinos. Usa **Reiniciar** antes de probar **Ayuda al salir**. Las decisiones se calculan con reglas locales y recuerdos acotados. El recorrido dibujado es ilustrativo.
 
 ## Probar en Godot 4.8
 
-1. [Descarga el ZIP de esta edición](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.0.0.zip) y extrae su contenido en una carpeta nueva.
+1. [Descarga el ZIP de esta edición](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-memoria.zip) y extrae su contenido en una carpeta nueva.
 2. En el gestor de proyectos, pulsa **Importar** y selecciona `project.godot`. Espera a que termine la importación.
 3. Pulsa **F5** para abrir `demo/laboratorio.tscn`. Mueve al explorador con las flechas y prueba **Hablar con Iris** y **Alternar tormenta**. Cambia la vista a 3D desde la cabecera.
 
@@ -37,9 +37,10 @@ godot --headless --import
 godot --headless --quit-after 10
 godot --headless --script res://tests/run.gd
 godot --headless --script res://tests/advanced.gd
+godot --headless --script res://tests/adaptacion.gd
 ```
 
-Se comprobaron 72 casos básicos y 49 avanzados. Las pruebas se ejecutaron en Linux sin ventana con Godot 4.8. La presentación visual, el rendimiento gráfico y la exportación requieren pruebas en el equipo de destino.
+Se comprobaron 72 casos básicos, 49 avanzados y 37 de adaptación. Las pruebas se ejecutaron en Linux sin ventana con Godot 4.8. La presentación visual, el rendimiento gráfico y la exportación requieren pruebas en el equipo de destino.
 
 ## Ediciones independientes
 

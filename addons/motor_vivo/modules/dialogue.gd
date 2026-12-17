@@ -52,6 +52,9 @@ func speak(speaker: String, listener: String = "", topic: String = "saludo", eve
   if turn%2==1:
    var composed=Grammar.compose(kind,turn,grammar_config,"reserved" if float(a.traits.get("sociability",.5))<.25 else "neutral")
    if composed!="":raw=composed
+ if topic=="rutina" and engine.profile.language=="es":
+  var local_line=engine.service("mind").adaptive_line(a,listener,turn)
+  if not local_line.is_empty():raw=local_line
  var text = _render(raw, values)
  if text.is_empty(): text = _render(_choose("desconocido", turn), values)
  if text.is_empty(): text = "…"
@@ -79,3 +82,4 @@ func candidate_lines(speaker:String,listener:String,topic:String,event_id:int=-1
   var a=speak(speaker,listener,topic,event_id)
   if not a.is_empty() and not res.any(func(x):return x.text==a.text):res.append(a)
  return res
+
