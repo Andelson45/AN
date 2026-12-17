@@ -4,7 +4,20 @@ Dos complementos en GDScript para que las acciones del jugador cambien lo que un
 
 En el mercado, Ada puede recordar que la ayudaste sin contárselo a Leo. Si le das una noticia pública y se la transmite a Leo, él podrá hablar de ella y su recuerdo indicará quién se lo contó. El ejemplo permite comprobar esa diferencia en pantalla.
 
-## Probar en un minuto
+## Motor Vivo Universal para Godot 4.8
+
+Cada descarga contiene un proyecto independiente con código fuente, demo, pruebas y guías de instalación en español e inglés. Para probarlo, extrae el ZIP en una carpeta nueva, importa `project.godot` en Godot 4.8 y pulsa **F5**.
+
+| Edición | Qué puedes probar | Descarga |
+| --- | --- | --- |
+| [0.1.0](https://github.com/Andelson45/AN/tree/motor-vivo-0.1.0) | 14 módulos de simulación, rutinas, clima y diálogo. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-0.1.0.zip) |
+| [1.0.0](https://github.com/Andelson45/AN/tree/motor-vivo-1.0.0) | 30 módulos, perfiles de juego, economía y terreno. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.0.0.zip) |
+| [1.1.0 · Memoria](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-memoria) | Hábitos, evaluación del riesgo y recuerdos de ayuda. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-memoria.zip) |
+| [1.1.0 · Física](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-fisica) | Cuerpos 2D y 3D, proyectiles y eventos por fotograma. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-fisica.zip) |
+
+**Memoria y Física son variantes separadas de 1.0.** Las dos instalan `addons/motor_vivo/` y el mismo AutoLoad. Elige una por proyecto. Conservarlas en carpetas distintas evita sobrescribir el código.
+
+## Probar Ecosistema IA y Motor Narrativo en un minuto
 
 1. Abre el gestor de proyectos de Godot 4.8 e importa el archivo `project.godot` de la raíz.
 2. Pulsa F5. Elige **Ayudar a Ada** y luego **Hablar con Ada**. Aumenta su confianza y aparece un agradecimiento. Repetir la ayuda en este ejemplo conserva el mismo resultado.
