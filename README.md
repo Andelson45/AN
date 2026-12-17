@@ -1,12 +1,12 @@
-# Motor Vivo Universal 0.1.0
+# Motor Vivo Universal 1.0.0
 
 Complemento modular en GDScript para simular agentes en Godot. Esta edición pública incluye una escena de laboratorio, ejemplos con figuras sencillas y pruebas reproducibles. Funciona localmente.
 
-El perfil RPG activa 14 módulos. Elige esta edición para estudiar cómo se conectan las necesidades, el clima, las relaciones y el diálogo.
+El perfil RPG reúne 30 módulos. Incluye gestión de recursos, misiones, inventario y economía. Pulsa **Terreno** para explorar la segunda escena de ejemplo.
 
 ## Probar en Godot 4.8
 
-1. [Descarga el ZIP de esta edición](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-0.1.0.zip) y extrae su contenido en una carpeta nueva.
+1. [Descarga el ZIP de esta edición](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.0.0.zip) y extrae su contenido en una carpeta nueva.
 2. En el gestor de proyectos, pulsa **Importar** y selecciona `project.godot`. Espera a que termine la importación.
 3. Pulsa **F5** para abrir `demo/laboratorio.tscn`. Mueve al explorador con las flechas y prueba **Hablar con Iris** y **Alternar tormenta**. Cambia la vista a 3D desde la cabecera.
 
@@ -36,9 +36,10 @@ Ejecuta estos comandos desde la carpeta de `project.godot` con Godot 4.8 disponi
 godot --headless --import
 godot --headless --quit-after 10
 godot --headless --script res://tests/run.gd
+godot --headless --script res://tests/advanced.gd
 ```
 
-Se comprobaron 72 casos básicos. Las pruebas se ejecutaron en Linux sin ventana con Godot 4.8. La presentación visual, el rendimiento gráfico y la exportación requieren pruebas en el equipo de destino.
+Se comprobaron 72 casos básicos y 49 avanzados. Las pruebas se ejecutaron en Linux sin ventana con Godot 4.8. La presentación visual, el rendimiento gráfico y la exportación requieren pruebas en el equipo de destino.
 
 ## Ediciones independientes
 

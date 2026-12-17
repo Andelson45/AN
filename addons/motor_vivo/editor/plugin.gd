@@ -1,12 +1,14 @@
 @tool
 extends EditorPlugin
 const Profiles = preload("../core/perfiles.gd")
+const Creator=preload("creator.gd")
 var dock: VBoxContainer
 var presets: OptionButton
 var dimension: OptionButton
 var list: VBoxContainer
 var status: Label
 var switches = {}
+var _creator:Control
 func _enter_tree() -> void:
  if not ProjectSettings.has_setting("autoload/MotorVivo"):
   add_autoload_singleton("MotorVivo", "res://addons/motor_vivo/core/motor.gd")
@@ -27,6 +29,7 @@ func _enter_tree() -> void:
  status = Label.new(); status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; dock.add_child(status)
  presets.item_selected.connect(_preset)
  _preset(0)
+ var creator=Creator.new();creator.name="Creador MVU";add_control_to_dock(DOCK_SLOT_LEFT_UL,creator);_creator=creator
  add_control_to_dock(DOCK_SLOT_RIGHT_UL, dock)
 func _preset(idx: int) -> void:
  var p = Profiles.create(presets.get_item_text(idx))
@@ -43,6 +46,7 @@ func _save() -> void:
  status.text = "Perfil guardado. Cárgalo desde tu escena con configure()."
  get_editor_interface().get_resource_filesystem().scan()
 func _exit_tree() -> void:
+ if is_instance_valid(_creator):remove_control_from_docks(_creator);_creator.queue_free()
  if is_instance_valid(dock):
   remove_control_from_docks(dock); dock.queue_free()
  # No quitar el AutoLoad al cerrar Godot: _disable_plugin gestiona la desinstalación.

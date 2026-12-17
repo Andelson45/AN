@@ -31,10 +31,12 @@ func refresh() -> void:
  var ids: Array = runtime._agent_ids
  if ids.is_empty(): return
  var created = 0
+ var limit=active_cap
+ if runtime.service("performance")!=null:limit=mini(limit,int(runtime.service("performance").settings().bodies))
  for i in range(mini(ids.size(), maxi(1, scan_budget))):
   _cursor %= ids.size()
   var id = ids[_cursor]; _cursor += 1
-  if instances.has(id) or runtime.has_body(id) or instances.size() >= active_cap or created >= load_per_check: continue
+  if instances.has(id) or runtime.has_body(id) or instances.size() >= limit or created >= load_per_check: continue
   var a: Dictionary = runtime.agent(id)
   if not a.alive or runtime.lod(a.position) != 0: continue
   var body = prefab.instantiate()

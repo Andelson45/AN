@@ -19,8 +19,8 @@ func _test() -> void:
  var p: Dictionary = m.make_profile("rpg")
  p.id = "test_rpg"; p.gestation_days = 1; p.year_days = 1; p.tax_period_days = 1
  check(m.configure(p), "perfil RPG cargado")
- if m.modules.size() != 14: check(false,"14 módulos cargados"); quit(1); return
- check(m.modules.size() == 14, "14 módulos cargados")
+ if m.modules.size() != 30: check(false,"30 módulos cargados"); quit(1); return
+ check(m.modules.size() == 30, "30 módulos cargados")
  var player = {"name":"Alex","position": Vector3.ZERO,"controlled":true, "age_days": 30, "zone":"Valle"}
  var npc = {"name":"Iris","position":Vector3(2,0,0),"home":Vector3(2,0,0),"work":Vector3(3,0,1),"zone":"Valle","age_days":33,"profession":"panadera"}
  check(m.register_agent("player",player) and m.register_agent("iris",npc),"registro de agentes")

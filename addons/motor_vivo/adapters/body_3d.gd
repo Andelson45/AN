@@ -26,6 +26,9 @@ func _physics_process(dt: float) -> void:
   visible = false; velocity = Vector3.ZERO; return
  if not visible:
   global_position = a.position; visible = true
+ if runtime.service("transport")!=null and runtime.service("transport").in_transit(agent_id):
+  global_position = a.position
+  return
  var dest: Vector3 = a.target
  if navigation != null and NavigationServer3D.map_get_iteration_id(navigation.get_navigation_map()) > 0:
   if dest.distance_to(last_target) > 0.1:

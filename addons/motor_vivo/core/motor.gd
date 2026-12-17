@@ -9,7 +9,7 @@ signal save_finished(slot: String, error: int)
 
 const Profiles = preload("perfiles.gd")
 const PATH = "res://addons/motor_vivo/modules/"
-const REQUIRED = {"social": ["mind"], "dialogue": ["mind"], "actions": ["inventory", "skills"], "combat": ["skills"], "economy": ["inventory"], "fauna": ["mind"], "survival": ["mind", "inventory"]}
+const REQUIRED = {"social": ["mind"], "dialogue": ["mind"], "actions": ["inventory", "skills"], "combat": ["skills"], "economy": ["inventory"], "fauna": ["mind"], "survival": ["mind", "inventory"], "behavior":["mind"], "interactions":["inventory"], "progression":["skills"], "equipment":["inventory"], "status":[], "factions":["social","economy","quests"], "transport":["world"], "puzzles":["inventory"], "encounters":["mind"], "terrain":["world"], "production":["inventory","economy"], "ecosystem":["fauna","world","weather"]}
 var profile: Dictionary = {}
 var modules: Dictionary = {}
 var state: Dictionary = {}
@@ -23,6 +23,8 @@ var _last_metrics = {"updates": 0, "step_ms": 0.0, "active": 0}
 var _counts = [0, 0, 0, 0]
 var _bodies = {}
 var _last_autosave = 0.0
+var _auto_index = 0
+var _module_defaults:Dictionary={}
 
 func _ready() -> void:
  if not _started:
@@ -89,6 +91,7 @@ func configure(input: Dictionary) -> bool:
  for name in modules:
   state.data[name] = {}
   modules[name].setup(self)
+ _module_defaults=state.data.duplicate(true)
  _started = true
  profile_changed.emit(profile.duplicate(true))
  return true
@@ -179,6 +182,8 @@ func publish(kind: String, actor: String = "", zone: String = "", witnesses: Arr
    service("mind").remember(str(id), event, "direct")
  if service("quests") != null:
   service("quests").on_event(event)
+ if service("behavior") != null: service("behavior").on_event(event)
+ if service("audio") != null: service("audio").on_event(event)
  event_published.emit(event.duplicate(true))
  return event.duplicate(true)
 
@@ -206,7 +211,10 @@ func _process(delta: float) -> void:
  var auto: Dictionary = profile.get("autosave", {})
  if auto.get("enabled", false) and float(state.seconds) - _last_autosave >= maxf(10.0, float(auto.get("seconds", 120.0))):
   _last_autosave = float(state.seconds)
-  var slot = str(auto.get("slot", "auto"))
+  var base = str(auto.get("slot", "auto"))
+  var rotate = clampi(int(auto.get("rotate", 1)),1,3)
+  var slot = base if rotate==1 else base + "_" + str(_auto_index % rotate)
+  _auto_index += 1
   save_finished.emit(slot, save_game(slot))
 
 func advance(real_seconds: float) -> void:
@@ -241,10 +249,12 @@ func advance(real_seconds: float) -> void:
   var elapsed = maxf(0.0, float(state.minute) - float(a.last_minute))
   a.last_minute = state.minute
   a.next_minute = float(state.minute) + maxf(0.05, float(profile.simulation.intervals[level]))
-  if service("mind") != null:
-   service("mind").update_agent(a, elapsed)
+  if service("transport")==null or not service("transport").in_transit(id):
+   if service("mind") != null: service("mind").update_agent(a, elapsed)
+   if service("behavior") != null: service("behavior").evaluate(a,elapsed)
+  if service("social") != null: service("social").encounter(a)
   # Sin representación activa, actualizar posición lógica; no instanciar nodos.
-  if not a.get("controlled", false) and (service("fauna") == null or not service("fauna").is_held(id)) and (level != 0 or not has_body(id)):
+  if not a.get("controlled", false) and (service("fauna") == null or not service("fauna").is_held(id)) and (service("transport") == null or not service("transport").in_transit(id)) and (level != 0 or not has_body(id)):
    a.position = a.position.move_toward(a.target, maxf(0.0, float(a.speed)) * elapsed / float(profile.simulation.minutes_per_second))
   updates += 1
  _last_metrics = {"updates": updates, "step_ms": (Time.get_ticks_usec() - start) / 1000.0, "active": _counts[0]}
@@ -270,14 +280,19 @@ func restore_snapshot(payload: Dictionary) -> bool:
   return false
  if s.agents.size() > int(profile.simulation.agent_cap) or not payload.get("modules") is Array:
   return false
+ for name in payload.modules:
+  if name in modules and not s.data.get(name) is Dictionary:return false
  for name in modules:
-  if not payload.modules.has(name) or not s.data.get(name) is Dictionary:
-   return false
+  if s.data.has(name) and not s.data[name] is Dictionary:return false
  for id in s.agents:
   var a = s.agents[id]
   if not id is String or not a is Dictionary or not a.get("position") is Vector3 or not a.get("target") is Vector3 or not a.has_all(["id", "level", "alive", "last_minute", "next_minute", "speed", "memory", "relations", "preferences", "health", "energy", "hunger", "thirst", "fatigue", "fear", "action", "role", "home", "food", "water", "work"]):
    return false
  state = s.duplicate(true)
+ for name in modules:
+  var defaults:Dictionary=_module_defaults.get(name,{}).duplicate(true)
+  defaults.merge(state.data.get(name,{}),true)
+  state.data[name]=defaults
  _agent_ids.clear()
  _counts = [0, 0, 0, 0]
  for id in state.agents:
@@ -304,7 +319,10 @@ func save_game(slot: String = "auto") -> Error:
  var f = FileAccess.open(path + ".tmp", FileAccess.WRITE)
  if f == null:
   return FileAccess.get_open_error()
- f.store_var(snapshot(), false)
+ var binary = var_to_bytes(snapshot())
+ var h = HashingContext.new()
+ h.start(HashingContext.HASH_SHA256); h.update(binary)
+ f.store_var({"magic":"MVU2","hash":h.finish(),"payload":binary}, false)
  f.flush()
  var err = f.get_error()
  f.close()
@@ -326,6 +344,21 @@ func load_game(slot: String = "auto") -> bool:
   if f != null:
    var value = f.get_var(false)
    f.close()
-   if value is Dictionary and restore_snapshot(value):
-    return true
+   if value is Dictionary:
+    if value.get("magic")=="MVU2":
+     if not value.get("payload") is PackedByteArray or not value.get("hash") is PackedByteArray:continue
+     var h=HashingContext.new();h.start(HashingContext.HASH_SHA256);h.update(value.payload)
+     if h.finish()!=value.hash:continue
+     value=bytes_to_var(value.payload)
+    if value is Dictionary and restore_snapshot(value):return true
+ return false
+
+func load_latest_auto(base: String = "auto") -> bool:
+ var newest: Array = []
+ for slot in [base,base+"_0",base+"_1",base+"_2"]:
+  var path = _slot_path(slot)
+  if path != "" and FileAccess.file_exists(path):newest.append({"slot":slot,"time":FileAccess.get_modified_time(path)})
+ newest.sort_custom(func(a,b):return a.time>b.time)
+ for x in newest:
+  if load_game(x.slot):return true
  return false

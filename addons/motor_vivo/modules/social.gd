@@ -100,3 +100,25 @@ func report_crime(witness: String, guard: String, event_id: int) -> bool:
  var g: Dictionary = engine.agent(guard)
  if g.get("role") != "guardian": return false
  return engine.service("mind").share(witness, guard, event_id)
+
+# A small per-zone meeting cache. No all-pairs scan per frame.
+var meeting:Dictionary={}
+func encounter(a:Dictionary)->void:
+ if not engine.profile.simulation.get("auto_rumors",true) or a.get("controlled",false) or not a.alive or a.species!="human":return
+ var zone_key=str(a.zone)+":"+str(floori(a.position.x/8.0))+":"+str(floori(a.position.z/8.0))
+ var now=float(engine.state.minute)
+ var previous:Dictionary=meeting.get(zone_key,{})
+ meeting[zone_key]={"id":a.id,"minute":now}
+ if meeting.size()>1024:meeting.erase(meeting.keys()[0])
+ if previous.is_empty() or previous.id==a.id or now-float(previous.minute)>60.0:return
+ if now-float(a.get("last_conversation",-99999.0))<30.0:return
+ var other:Dictionary=engine.agent(previous.id)
+ if other.is_empty() or not other.alive or other.position.distance_to(a.position)>8.0:return
+ a.last_conversation=now;other.last_conversation=now
+ # Pass only a remembered and shareable fact, with a source.
+ for memory in a.memory:
+  if engine.service("mind").share(a.id,other.id,memory.id):break
+ for memory in other.memory:
+  if engine.service("mind").share(other.id,a.id,memory.id):break
+ a.relations[other.id]=clampf(float(a.relations.get(other.id,0.0))+.015,-1.0,1.0)
+ if a.relations.size()>64:a.relations.erase(a.relations.keys()[0])

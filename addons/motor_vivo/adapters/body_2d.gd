@@ -30,6 +30,9 @@ func _physics_process(_dt: float) -> void:
  if not visible:
   global_position = Vector2(a.position.x, a.position.z) * pixels_per_unit
   visible = true
+ if runtime.service("transport")!=null and runtime.service("transport").in_transit(agent_id):
+  global_position = Vector2(a.position.x,a.position.z)*pixels_per_unit
+  return
  var dest = Vector2(a.target.x, a.target.z) * pixels_per_unit
  if navigation != null and NavigationServer2D.map_get_iteration_id(navigation.get_navigation_map()) > 0:
   if dest.distance_to(last_target) > 2.0:
