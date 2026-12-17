@@ -1,0 +1,22 @@
+; Motor Vivo Universal - proyecto de demostración independiente.
+config_version=5
+
+[application]
+config/name="Motor Vivo Universal | Laboratorio"
+run/main_scene="res://demo/laboratorio.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+MotorVivo="*res://addons/motor_vivo/core/motor.gd"
+
+[display]
+window/size/viewport_width=1120
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/motor_vivo/plugin.cfg")
