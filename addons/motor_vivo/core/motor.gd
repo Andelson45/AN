@@ -254,7 +254,7 @@ func advance(real_seconds: float) -> void:
    if service("behavior") != null: service("behavior").evaluate(a,elapsed)
   if service("social") != null: service("social").encounter(a)
   # Sin representación activa, actualizar posición lógica; no instanciar nodos.
-  if not a.get("controlled", false) and (service("fauna") == null or not service("fauna").is_held(id)) and (service("transport") == null or not service("transport").in_transit(id)) and (level != 0 or not has_body(id)):
+  if not a.get("controlled", false) and not a.get("external_motion", false) and (service("fauna") == null or not service("fauna").is_held(id)) and (service("transport") == null or not service("transport").in_transit(id)) and (level != 0 or not has_body(id)):
    a.position = a.position.move_toward(a.target, maxf(0.0, float(a.speed)) * elapsed / float(profile.simulation.minutes_per_second))
   updates += 1
  _last_metrics = {"updates": updates, "step_ms": (Time.get_ticks_usec() - start) / 1000.0, "active": _counts[0]}
