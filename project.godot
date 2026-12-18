@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Motor Vivo Universal | Laboratorio"
-run/main_scene="res://demo/laboratorio.tscn"
+run/main_scene="res://demo/granja.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]

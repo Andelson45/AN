@@ -1,10 +1,13 @@
 extends RefCounted
 ## Datos del videojuego. El núcleo no sabe qué género o personajes está simulando.
 
-const MODULOS = ["mind", "social", "weather", "world", "dialogue", "inventory", "skills", "actions", "combat", "economy", "quests", "fauna", "survival", "timeline", "scheduler", "behavior", "interactions", "progression", "equipment", "status", "factions", "transport", "puzzles", "encounters", "terrain", "localization", "audio", "performance", "production", "ecosystem"]
+const BASE_MODULES = ["mind", "social", "weather", "world", "dialogue", "inventory", "skills", "actions", "combat", "economy", "quests", "fauna", "survival", "timeline", "scheduler", "behavior", "interactions", "progression", "equipment", "status", "factions", "transport", "puzzles", "encounters", "terrain", "localization", "audio", "performance", "production", "ecosystem"]
+const MODULOS = BASE_MODULES + ["campo","creatures"]
 const PRESETS = {
- "rpg": MODULOS, "sandbox": MODULOS,
+ "rpg": BASE_MODULES, "sandbox": BASE_MODULES,
+ "granja": ["mind","social","weather","world","inventory","skills","fauna","campo","creatures","combat","dialogue","behavior","performance"],
  "plataformas": ["mind","inventory","skills","actions","combat","quests","timeline","scheduler","behavior","progression","status","puzzles","encounters","localization","audio","performance"],
+ "fantasia": BASE_MODULES + ["creatures"],
  "supervivencia": ["mind","weather","world","inventory","skills","actions","combat","fauna","survival","scheduler","behavior","interactions","equipment","status","terrain","production","ecosystem","audio","performance"],
  "ciudad": ["mind","social","weather","world","dialogue","inventory","economy","quests","scheduler","behavior","interactions","factions","transport","terrain","localization","production","performance"],
  "aventura": ["mind","world","dialogue","inventory","actions","quests","timeline","scheduler","interactions","puzzles","terrain","localization","audio","performance"],

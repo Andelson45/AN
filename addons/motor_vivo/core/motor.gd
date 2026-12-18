@@ -9,7 +9,7 @@ signal save_finished(slot: String, error: int)
 
 const Profiles = preload("perfiles.gd")
 const PATH = "res://addons/motor_vivo/modules/"
-const REQUIRED = {"social": ["mind"], "dialogue": ["mind"], "actions": ["inventory", "skills"], "combat": ["skills"], "economy": ["inventory"], "fauna": ["mind"], "survival": ["mind", "inventory"], "behavior":["mind"], "interactions":["inventory"], "progression":["skills"], "equipment":["inventory"], "status":[], "factions":["social","economy","quests"], "transport":["world"], "puzzles":["inventory"], "encounters":["mind"], "terrain":["world"], "production":["inventory","economy"], "ecosystem":["fauna","world","weather"]}
+const REQUIRED = {"social": ["mind"], "dialogue": ["mind"], "actions": ["inventory", "skills"], "combat": ["skills"], "economy": ["inventory"], "fauna": ["mind"], "survival": ["mind", "inventory"], "behavior":["mind"], "interactions":["inventory"], "progression":["skills"], "equipment":["inventory"], "status":[], "factions":["social","economy","quests"], "transport":["world"], "puzzles":["inventory"], "encounters":["mind"], "terrain":["world"], "production":["inventory","economy"], "ecosystem":["fauna","world","weather"], "campo":["inventory","skills","fauna","weather"], "creatures":["mind","fauna","weather","combat"]}
 var profile: Dictionary = {}
 var modules: Dictionary = {}
 var state: Dictionary = {}
@@ -250,8 +250,10 @@ func advance(real_seconds: float) -> void:
   a.last_minute = state.minute
   a.next_minute = float(state.minute) + maxf(0.05, float(profile.simulation.intervals[level]))
   if service("transport")==null or not service("transport").in_transit(id):
-   if service("mind") != null: service("mind").update_agent(a, elapsed)
-   if service("behavior") != null: service("behavior").evaluate(a,elapsed)
+   var managed = service("creatures")!=null and service("creatures").manages(id)
+   if service("mind") != null: service("mind").update_agent(a, elapsed,managed)
+   if service("behavior") != null and not managed: service("behavior").evaluate(a,elapsed)
+   if managed: service("creatures").evaluate_agent(a,elapsed)
   if service("social") != null: service("social").encounter(a)
   # Sin representación activa, actualizar posición lógica; no instanciar nodos.
   if not a.get("controlled", false) and (service("fauna") == null or not service("fauna").is_held(id)) and (service("transport") == null or not service("transport").in_transit(id)) and (level != 0 or not has_body(id)):

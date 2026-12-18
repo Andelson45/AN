@@ -1,4 +1,5 @@
-# API del complemento 1.0.0
+# API base de Motor Vivo · Edición 1.2
+
 El singleton MotorVivo es un Node. También se puede instanciar core/motor.gd en un laboratorio aislado. Los métodos de los servicios se acceden por service("nombre"). Los perfiles y consultas retornan copias salvo agent() y data(), que son referencias internas de uso avanzado: no modificarlas en producción sin un contrato. Algunas operaciones devuelven bool, otras Dictionary.
 
 ## Núcleo

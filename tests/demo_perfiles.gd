@@ -1,0 +1,21 @@
+extends SceneTree
+func _initialize():run.call_deferred()
+func run():
+ var d=load("res://demo/granja.tscn").instantiate();root.add_child(d);d.set_process(false)
+ assert(d.tabs.get_tab_count()==3 and d.base_examples.size()==6)
+ d.npc_list.select(2,false);d.npc_list.select(3,false)
+ d.description.text="Elemental de agua nivel 9"
+ d.preview_button.pressed.emit()
+ assert(d.proposal.ids.size()==2 and d.proposal.profile=="elemental_agua")
+ assert(d.creatures.record("ciervo").profile=="ciervo")
+ d.select_profile(d.profile_choice,"elemental_aire");d.profile_level.value=8;d.apply_button.pressed.emit()
+ assert(d.creatures.record("ciervo").profile=="elemental_aire" and d.creatures.record("zorro").intelligence==8)
+ d.open_picture("res://demo/referencias/vaca.png")
+ assert(d.vision_choice.get_item_metadata(d.vision_choice.selected)=="vaca")
+ d.select_profile(d.vision_choice,"");d.vision_confirm.pressed.emit();assert(d.manual_vision_category=="")
+ d.select_profile(d.vision_choice,"vaca");d.vision_teach.button_pressed=true;d.vision_confirm.pressed.emit()
+ assert(d.manual_vision_category=="vaca" and d.creatures.db().vision_examples.size()==1)
+ d.change_weather("rain");d.motor.advance(.2);d.update_view(.2)
+ assert(d.rain_root.visible and d.motor.service("weather").current("granja").kind=="rain")
+ print("DEMO PERFILES: selección múltiple, previsualización, corrección, imagen, no reconocido, aprendizaje local y lluvia OK")
+ quit()

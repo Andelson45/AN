@@ -64,7 +64,7 @@ func learn(id: String, action: String, reward: float) -> bool:
 func plan(start: int, goal: int, actions: Array, limit: int = 128) -> Array:
  return planner.resolver(start, goal, actions, clampi(limit, 1, 256))
 
-func update_agent(a: Dictionary, minutes: float) -> void:
+func update_agent(a: Dictionary, minutes: float, only_needs:bool=false) -> void:
  if not a.alive:
   return
  var h = minutes / 60.0
@@ -84,7 +84,7 @@ func update_agent(a: Dictionary, minutes: float) -> void:
    "cuidar":
     if engine.service("social") != null:
      engine.service("social").care(str(engine.service("social").db().parent_of.get(a.id, "")), a.id, maxf(0.001, 30.0 * h))
- if a.get("controlled", false): return
+ if only_needs or a.get("controlled", false): return
  if engine.service("fauna") != null and engine.service("fauna").is_held(a.id): return
  var hour = fposmod(float(engine.state.minute) / 60.0, 24.0)
  var role: Dictionary = engine.profile.roles.get(a.role, engine.profile.roles.civil)

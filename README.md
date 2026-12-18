@@ -1,56 +1,72 @@
-# Motor Vivo Universal 1.1.0 · Memoria
+# Motor Vivo Universal 1.2 · Campo y Criaturas
 
-Complemento modular en GDScript para simular agentes en Godot. Esta edición pública incluye una escena de laboratorio, ejemplos con figuras sencillas y pruebas reproducibles. Funciona localmente.
+[Descargar para Godot 4.8](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.2.0.zip) · [Manual PDF](docs/Manual_Motor_Vivo_1_2_Campo_y_Criaturas.pdf) · [Guía de campo](docs/CAMPO_GUIA.md) · [API base](docs/API.md) · [English](README.en.md)
 
-Esta variante amplía la versión 1.0 con memoria adaptativa. Abre **Memoria**, pulsa **Hurto** dos veces y observa la decisión de Iris. Prueba **Sin guardia** y **Pasar 9 horas** para comparar los destinos. Usa **Reiniciar** antes de probar **Ayuda al salir**. Las decisiones se calculan con reglas locales y recuerdos acotados. El recorrido dibujado es ilustrativo.
+Motor Vivo simula rutinas y recuerdos de los personajes. Esta edición incorpora dos módulos opcionales sobre Memoria 1.1. **Campo** gestiona cultivos, cuidado de animales y ordeño. **Criaturas** asigna perfiles de comportamiento a uno o varios agentes. La demostración se ejecuta localmente con figuras 3D sencillas.
 
-## Probar en Godot 4.8
+## Prueba la granja en cinco minutos
 
-1. [Descarga el ZIP de esta edición](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-memoria.zip) y extrae su contenido en una carpeta nueva.
-2. En el gestor de proyectos, pulsa **Importar** y selecciona `project.godot`. Espera a que termine la importación.
-3. Pulsa **F5** para abrir `demo/laboratorio.tscn`. Mueve al explorador con las flechas y prueba **Hablar con Iris** y **Alternar tormenta**. Cambia la vista a 3D desde la cabecera.
+1. Extrae el ZIP en una carpeta nueva. En Godot 4.8 elige **Importar**, selecciona `project.godot` y espera a que termine la importación.
+2. Pulsa **F5**. Se abrirá [la granja](demo/granja.tscn). En **Campo**, planta un manzano, riégalo y adelanta el reloj. Cosecha cuando el fruto alcance el 100 %. Compara el crecimiento con sol y lluvia.
+3. Elige a Alba, dale comida y agua. Espera a que termine cada acción antes de ordeñarla. Si lo intentas con Mora al inicio, el motor rechazará el ordeño porque la cabra aún no está en lactancia.
+4. En **Perfiles**, selecciona varios agentes con Ctrl y clic. Escribe «elemental de agua, nivel 8», revisa la propuesta y confirma el cambio. Se mantienen la identidad y la apariencia del agente.
+5. Abre **Laboratorio original** para explorar las rutinas y la memoria. Vuelve a pulsar F5 para regresar a la granja.
 
-## Instalar en tu proyecto
+## Integración en otro juego
 
-1. Trabaja sobre una copia. Copia `addons/motor_vivo/` a `res://addons/motor_vivo/`. Si esa carpeta ya existe, revisa las diferencias antes de reemplazar archivos.
-2. Activa **Motor Vivo Universal** en **Proyecto → Configuración del proyecto → Plugins**. El complemento registra `MotorVivo` como AutoLoad si falta. Verifica que haya una sola entrada apuntando a `res://addons/motor_vivo/core/motor.gd`.
-3. En una escena de prueba vacía, añade un nodo con este script. Configura el perfil una sola vez al iniciar la simulación. Reconfigurarlo reinicia el estado.
+Copia `addons/motor_vivo/` dentro de una copia de tu proyecto. En **Proyecto → Configuración del proyecto → Plugins**, activa **Motor Vivo Universal**. Comprueba que haya un único AutoLoad llamado `MotorVivo` con la ruta `res://addons/motor_vivo/core/motor.gd`. El complemento lo añade si falta.
+
+El siguiente ejemplo inicializa la simulación en una escena vacía. Configura el perfil una sola vez por partida, antes de registrar agentes. Para conservar el progreso, restaura la partida guardada en lugar de volver a configurarla.
 
 ```gdscript
 extends Node
 
 func _ready() -> void:
-    var perfil = MotorVivo.make_profile("rpg")
-    MotorVivo.configure(perfil)
-    MotorVivo.register_agent("visitante", {"name": "Visitante", "position": Vector3.ZERO})
-    print(MotorVivo.metrics())
+    var perfil = MotorVivo.make_profile("granja")
+    perfil.dimension = "3d"
+    if not MotorVivo.configure(perfil):
+        return
+    MotorVivo.register_agent("animal_1", {
+        "species": "cow", "role": "animal", "zone": "granja",
+        "position": Vector3.ZERO, "home": Vector3.ZERO,
+        "food": Vector3.RIGHT, "water": Vector3.LEFT
+    })
+    var criaturas = MotorVivo.service("creatures")
+    var propuesta = criaturas.preview(["animal_1"], "vaca nivel 4")
+    print(propuesta)
 ```
 
-Consulta la [API](docs/API.md) y la [escena de ejemplo](demo/laboratorio.gd) para vincular eventos y personajes a tu juego. Cada proyecto aporta sus propios gráficos, mapas y reglas de navegación.
+El ejemplo solo previsualiza el cambio. Tras la confirmación del jugador o del diseñador, llama a `criaturas.apply_preview(propuesta, "vaca", 4)` con la propuesta guardada. La [guía de integración](docs/CAMPO_GUIA.md) detalla el registro de perfiles, las acciones de campo y la conexión con animaciones.
 
-## Verificación
+## Qué incluye esta edición
 
-Ejecuta estos comandos desde la carpeta de `project.godot` con Godot 4.8 disponible como `godot`.
+| Componente | Alcance |
+| --- | --- |
+| Perfiles | 45 perfiles iniciales con nivel de inteligencia de 1 a 10. El nivel gráfico se controla aparte. |
+| Imágenes | Comparación local de siluetas, colores y proporciones con seis iconos de muestra. Una referencia desconocida puede requerir corrección manual. |
+| Movimiento | Adaptador para CharacterBody3D, objetivos, vuelo y nado en escenas preparadas. Cada juego aporta mallas, navegación, colisiones y animaciones. |
+| Guardado | La granja utiliza `user://motor_vivo_granja_demo.sav`. Conserva una copia si pruebas cambios. |
+
+**Compatibilidad.** La variante [Física 1.1](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-fisica) utiliza la misma carpeta y AutoLoad. Mantén las variantes en proyectos separados. Al exportar la demo incluye las seis imágenes de `demo/referencias/`.
+
+## Pruebas
+
+En Linux y Godot 4.8 sin ventana se verificaron la importación, la granja, el laboratorio y los nueve scripts de prueba. Pasaron **237 comprobaciones** distribuidas entre base (72), avanzadas (49), adaptación (37), campo (22), demo de granja (8) y criaturas (49). También pasaron las pruebas de perfiles, cuerpo 3D y carga con 4096 agentes y 1024 parcelas. Queda por comprobar la presentación visual y el rendimiento gráfico en cada equipo.
+
+El PDF original recoge pruebas de una integración específica de desarrollo. Esta edición pública omite sus conectores y las pruebas que dependen de ellos. Para reproducir los resultados desde la carpeta que contiene `project.godot`, ejecuta los siguientes comandos.
 
 ```sh
 godot --headless --import
-godot --headless --quit-after 10
-godot --headless --script res://tests/run.gd
-godot --headless --script res://tests/advanced.gd
+godot --headless --quit-after 20
 godot --headless --script res://tests/adaptacion.gd
+godot --headless --script res://tests/advanced.gd
+godot --headless --script res://tests/campo.gd
+godot --headless --script res://tests/creature_body.gd
+godot --headless --script res://tests/criaturas.gd
+godot --headless --script res://tests/demo_granja.gd
+godot --headless --script res://tests/demo_perfiles.gd
+godot --headless --script res://tests/presupuesto_campo.gd
+godot --headless --script res://tests/run.gd
 ```
 
-Se comprobaron 72 casos básicos, 49 avanzados y 37 de adaptación. Las pruebas se ejecutaron en Linux sin ventana con Godot 4.8. La presentación visual, el rendimiento gráfico y la exportación requieren pruebas en el equipo de destino.
-
-## Ediciones independientes
-
-| Edición | Qué puedes probar | Descarga |
-| --- | --- | --- |
-| [0.1.0](https://github.com/Andelson45/AN/tree/motor-vivo-0.1.0) | 14 módulos de simulación, rutinas, clima y diálogo. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-0.1.0.zip) |
-| [1.0.0](https://github.com/Andelson45/AN/tree/motor-vivo-1.0.0) | 30 módulos, perfiles de juego, economía y terreno. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.0.0.zip) |
-| [1.1.0 · Memoria](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-memoria) | Hábitos, evaluación del riesgo y recuerdos de ayuda. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-memoria.zip) |
-| [1.1.0 · Física](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-fisica) | Cuerpos 2D y 3D, proyectiles y eventos por fotograma. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-fisica.zip) |
-
-Memoria y Física son variantes independientes de 1.0. Ambas usan el mismo directorio y AutoLoad. Instala una sola variante por proyecto. Las demos pueden compartir ranuras de guardado en el mismo equipo.
-
-[Índice de motores](https://github.com/Andelson45/AN) · [English guide](README.en.md)
+[Volver al catálogo de versiones](https://github.com/Andelson45/AN#motor-vivo-universal-para-godot-48)
