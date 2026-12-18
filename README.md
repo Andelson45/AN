@@ -14,8 +14,9 @@ Cada descarga contiene un proyecto independiente con código fuente, demo, prueb
 | [1.0.0](https://github.com/Andelson45/AN/tree/motor-vivo-1.0.0) | 30 módulos, perfiles de juego, economía y terreno. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.0.0.zip) |
 | [1.1.0 · Memoria](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-memoria) | Hábitos, evaluación del riesgo y recuerdos de ayuda. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-memoria.zip) |
 | [1.1.0 · Física](https://github.com/Andelson45/AN/tree/motor-vivo-1.1-fisica) | Cuerpos 2D y 3D, proyectiles y eventos por fotograma. | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.1-fisica.zip) |
+| [1.2.0 · Campo y Criaturas](https://github.com/Andelson45/AN/tree/motor-vivo-1.2.0) | Cultivos, cuidados, ordeño y 45 perfiles. [Manual PDF](https://github.com/Andelson45/AN/blob/motor-vivo-1.2.0/docs/Manual_Motor_Vivo_1_2_Campo_y_Criaturas.pdf) · [Guía de integración](https://github.com/Andelson45/AN/blob/motor-vivo-1.2.0/docs/CAMPO_GUIA.md) | [ZIP](https://github.com/Andelson45/AN/archive/refs/heads/motor-vivo-1.2.0.zip) |
 
-**Memoria y Física son variantes separadas de 1.0.** Las dos instalan `addons/motor_vivo/` y el mismo AutoLoad. Elige una por proyecto. Conservarlas en carpetas distintas evita sobrescribir el código.
+**La versión 1.2 amplía Memoria 1.1.** Física 1.1 se mantiene por separado. Todas las ediciones usan `addons/motor_vivo/` y el mismo AutoLoad. Elige una por proyecto y extrae cada descarga en una carpeta distinta.
 
 ## Probar Ecosistema IA y Motor Narrativo en un minuto
 
