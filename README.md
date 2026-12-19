@@ -1,6 +1,6 @@
-# Motor Vivo Studio · Previas 4.0, 4.1 y 4.2
+# Motor Vivo Studio · Previas 4.0 a 4.5
 
-Tres kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **4.2 Previa 1**: conserva las herramientas anteriores y añade las misiones.
+Seis kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **4.5 Previa 1**: conserva las herramientas anteriores y añade diálogos con decisiones.
 
 ## Descargas
 
@@ -9,6 +9,9 @@ Tres kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, 
 | 4.0 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_4_0_Previa_1_Godot_Portable.zip) | 8.12 MiB | Instalador y control directo |
 | 4.1 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_1_Previa_1_Completo.zip) | 8.14 MiB | Estudio rápido y personajes |
 | 4.2 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_2_Previa_1_Completo.zip) | 8.16 MiB | Taller visual de misiones |
+| 4.3 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_3_Previa_1_Completo.zip) | 8.19 MiB | Constructor visual de niveles 2D lateral, 2D superior y 3D. |
+| 4.4 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_4_Previa_1_Completo.zip) | 8.20 MiB | Aventuras de hasta ocho niveles con progreso entre capítulos. |
+| 4.5 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_5_Previa_1_Completo.zip) | 8.21 MiB | Diálogos ramificados que cambian lo que ocurre en el nivel. |
 
 
 ## 4.0 Previa 1 · Instalador y control directo
@@ -29,10 +32,25 @@ Tres kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, 
 - El progreso y las recompensas del taller no sustituyen el inventario, los diálogos ni el guardado de un juego existente.
 - Prueba: **Misiones → Recado del mensajero → Probar misión**.
 
+## 4.3 Previa 1
+- Niveles: cuadrícula de 16 × 9, nueve planos de ejemplo y escenas editables. Pinta llaves, puertas, trampas y puntos de control; prueba el recorrido antes de guardar.
+- Prueba: **Niveles → Plano: Fortaleza → Probar nivel**.
+- El ZIP incluye la guía `EMPIEZA_AQUI.md` y el registro `PRUEBAS_43.md`.
+
+## 4.4 Previa 1
+- Aventuras: organiza hasta ocho niveles, incluso de vistas distintas. Puedes reordenarlos y guardarlos como una escena jugable. El avance se guarda entre capítulos, no a mitad de nivel.
+- Prueba: **Aventuras → Probar aventura**.
+- El ZIP incluye la guía `EMPIEZA_AQUI.md` y el registro `PRUEBAS_44.md`.
+
+## 4.5 Previa 1
+- Diálogos: añade un personaje que pueda dar permiso para abrir una puerta según tus respuestas. Admite un personaje por plano, hasta ocho frases y dos respuestas por frase. No genera voces ni necesita IA para jugar.
+- Prueba: **Niveles → Ejemplo: la guardiana → Probar nivel**. Pulsa E junto a Iria.
+- El ZIP incluye la guía `EMPIEZA_AQUI.md` y el registro `PRUEBAS_45.md`.
+
 ## Instalación
 Descomprime cada versión en una carpeta distinta. Importa **MotorVivoUniversal/project.godot** con tu Godot 4.8 y pulsa **F5** para abrir el laboratorio. Si vas a instalar el complemento, usa **INSTALAR_MOTOR_VIVO.cmd** o el proyecto de la carpeta **Instalador**, y elige primero una **copia** del juego. No se incluyen el ejecutable de Godot ni los modelos de voz.
 
 ## Verificación
-Se comprobó la integridad de los tres ZIP. Los archivos **PRUEBAS_40.md**, **PRUEBAS_41.md** y **PRUEBAS_42.md** documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
+Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_45.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
 
 La integridad del contenido coincide con el manifiesto interno de cada kit. Las sumas SHA‑256 de los ZIP originales están en [SHA256SUMS.txt](SHA256SUMS.txt).
