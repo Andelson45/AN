@@ -1,6 +1,6 @@
-# Motor Vivo Studio · Previas 4.0 a 5.0
+# Motor Vivo Studio · Previas 4.0 a 5.1.1
 
-Siete kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.0 Previa 1**: incluye la demo *El Faro de Iria* y el generador de juegos independientes.
+Ocho kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.1.1 Previa 1**: conserva el generador y permite continuar un juego compatible sin crear otra copia.
 
 ## Descargas
 
@@ -13,6 +13,7 @@ Siete kits independientes para **Godot 4.8**. Cada ZIP es una versión completa,
 | 4.4 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_4_Previa_1_Completo.zip) | 8.20 MiB | Aventuras de hasta ocho niveles con progreso entre capítulos. |
 | 4.5 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_5_Previa_1_Completo.zip) | 8.21 MiB | Diálogos ramificados que cambian lo que ocurre en el nivel. |
 | 5.0 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_0_Previa_1_Completo.zip) | 9.46 MiB | Generador de juegos independientes y demo El Faro de Iria |
+| 5.1.1 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_1_1_Previa_1_Completo.zip) | 9.80 MiB | Continuar un juego existente y corrección de importación |
 
 
 ## 4.0 Previa 1 · Instalador y control directo
@@ -54,10 +55,16 @@ Siete kits independientes para **Godot 4.8**. Cada ZIP es una versión completa,
 - Prueba la demo: importa `Juego_De_Muestra/El_Faro_de_Iria/project.godot` y pulsa **F5**. Para crear otro juego, abre el laboratorio y usa **Preparar mi juego**.
 - Los perfiles de exportación de Windows y Linux vienen incluidos, pero no el ejecutable de Godot ni sus plantillas de exportación. El informe `PRUEBAS_50.md` documenta pruebas en Linux sin ventana y la apertura de un PCK independiente; no certifica un .exe nativo ni la interfaz en Windows.
 
+## 5.1.1 Previa 1 · Continuar mi juego y corrección de importación
+- **Continuar mi juego** permite elegir un capítulo en un juego independiente generado con 5.0 o 5.1 y revisar un cambio de plano o diálogo antes de aplicarlo. Respalda el capítulo y no escribe en los archivos de partida.
+- **Solo diálogo** conserva la geometría. Para cambiar un plano editado a mano, prueba primero en una copia: el cambio sustituye sus piezas. Cierra el juego y su editor antes de aplicar.
+- Soluciona el aviso de importación de `Verificacion_50`: la carpeta tiene `.gdignore` y el script de prueba se conserva como texto, no como código activo.
+- En una carpeta nueva, importa `MotorVivoUniversal/project.godot` con Godot 4.8. El informe `PRUEBAS_51.md` documenta pruebas en Linux sin ventana. La interfaz y la actualización en Windows no fueron verificadas.
+
 ## Instalación
 Descomprime cada versión en una carpeta distinta. Importa **MotorVivoUniversal/project.godot** con tu Godot 4.8 y pulsa **F5** para abrir el laboratorio. Si vas a instalar el complemento, usa **INSTALAR_MOTOR_VIVO.cmd** o el proyecto de la carpeta **Instalador**, y elige primero una **copia** del juego. No se incluyen el ejecutable de Godot ni los modelos de voz.
 
 ## Verificación
-Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_50.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
+Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_51.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
 
 La integridad del contenido coincide con el manifiesto interno de cada kit. Las sumas SHA‑256 de los ZIP originales están en [SHA256SUMS.txt](SHA256SUMS.txt).
