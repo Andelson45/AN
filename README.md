@@ -1,6 +1,6 @@
-# Motor Vivo Studio · Previas 4.0 a 5.2
+# Motor Vivo Studio · Previas 4.0 a 5.5
 
-Nueve kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.2 Previa 1**: añade progreso de misión entre capítulos y una guía de exportación para Windows.
+Doce kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.5 Previa 1**: incluye el Taller de cambios con vista previa, además de las herramientas de las previas anteriores.
 
 ## Descargas
 
@@ -15,6 +15,9 @@ Nueve kits independientes para **Godot 4.8**. Cada ZIP es una versión completa,
 | 5.0 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_0_Previa_1_Completo.zip) | 9.46 MiB | Generador de juegos independientes y demo El Faro de Iria |
 | 5.1.1 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_1_1_Previa_1_Completo.zip) | 9.80 MiB | Continuar un juego existente y corrección de importación |
 | 5.2 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_2_Previa_1_Completo.zip) | 10.63 MiB | Inventario persistente, misiones compartidas y asistente para Windows |
+| 5.3 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_3_Previa_1_Completo.zip) | 10.65 MiB | Taller de animación 2D y 3D |
+| 5.4 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_4_Previa_1_Completo.zip) | 11.47 MiB | Enemigos, jefes y puntos de control |
+| 5.5 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_5_Previa_1_Completo_ZIP_Original.7z) | 9.01 MiB | Taller de cambios por escrito, con vista previa y deshacer |
 
 
 ## 4.0 Previa 1 · Instalador y control directo
@@ -68,10 +71,27 @@ Nueve kits independientes para **Godot 4.8**. Cada ZIP es una versión completa,
 - Los juegos hechos en 5.0 o 5.1 necesitan una nueva exportación para incorporar el sistema de inventario. Editar solo un capítulo no añade el nuevo código.
 - La pestaña **Windows** comprueba plantillas y guía la exportación. No incluye un .exe ni las plantillas. El informe `PRUEBAS_52.md` documenta la comprobación de plantillas ausentes y la exportación de recursos PCK, no la ejecución de un .exe nativo.
 
+## 5.3 Previa 1 · Taller de animación 2D y 3D
+- Importa hojas de sprites o clips de GLB/GLTF y conecta reposo, caminar, salto y ataque visual con el personaje. No genera un esqueleto ni anima por sí solo un modelo estático.
+- Prueba: **F5 → Animar → Ejemplo 2D: Exploradora → Probar con controles**.
+- El informe `PRUEBAS_53.md` en el ZIP documenta pruebas en Godot 4.8 para Linux. No se verificó Windows en esta entrega.
+
+## 5.4 Previa 1 · Enemigos, jefes y puntos de control
+- Configura patrullas, avisos, vida y fases de jefes; el jugador reaparece en su punto de control. Incluye el proyecto de muestra independiente *La guardia del faro*.
+- Prueba: **F5 → Jugar una muestra**.
+- El informe `PRUEBAS_54.md` en el ZIP documenta pruebas en Godot 4.8 para Linux. No se verificó Windows en esta entrega.
+
+## 5.5 Previa 1 · Taller de cambios por escrito, con vista previa y deshacer
+- Describe un cambio, compara los planos y pruébalo aparte. Las propuestas locales no ejecutan scripts ni llaman a servicios de IA. En un juego compatible, solo la confirmación final guarda el capítulo y crea su respaldo.
+- Prueba: **F5 → Cambios → Cargar ejemplo de Rosa → Preparar propuesta**.
+- El informe `PRUEBAS_55.md` en el ZIP documenta pruebas en Godot 4.8 para Linux. No se verificó Windows en esta entrega.
+
+La descarga 5.5 viene en un **.7z**. Extrae ese archivo para obtener `Motor_Vivo_Studio_5_5_Previa_1_Completo.zip`, intacto, y después descomprime el ZIP. SHA-256 del ZIP interior: `a8d1e63ebf116cfa76361bc3de813da777c3a679206134c6d3340fcb344c8f0c`.
+
 ## Instalación
 Descomprime cada versión en una carpeta distinta. Importa **MotorVivoUniversal/project.godot** con tu Godot 4.8 y pulsa **F5** para abrir el laboratorio. Si vas a instalar el complemento, usa **INSTALAR_MOTOR_VIVO.cmd** o el proyecto de la carpeta **Instalador**, y elige primero una **copia** del juego. No se incluyen el ejecutable de Godot ni los modelos de voz.
 
 ## Verificación
-Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_52.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
+Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_55.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
 
-La integridad del contenido coincide con el manifiesto interno de cada kit. Las sumas SHA‑256 de los ZIP originales están en [SHA256SUMS.txt](SHA256SUMS.txt).
+La integridad del contenido coincide con el manifiesto interno de cada kit. Las sumas SHA‑256 de los archivos descargables están en [SHA256SUMS.txt](SHA256SUMS.txt).
