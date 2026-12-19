@@ -30,8 +30,9 @@ Cada descarga contiene un proyecto independiente con código fuente, demo, prueb
 | 4.5 Previa 1 | Diálogos ramificados que cambian lo que ocurre en el nivel. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_5_Previa_1_Completo.zip) |
 | 5.0 Previa 1 | Generador de juegos independientes y demo El Faro de Iria. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_0_Previa_1_Completo.zip) |
 | 5.1.1 Previa 1 | Editar un capítulo sin regenerar el juego y corrección de importación. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_1_1_Previa_1_Completo.zip) |
+| 5.2 Previa 1 | Inventario y misiones compartidos entre capítulos; asistente de exportación para Windows. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_2_Previa_1_Completo.zip) |
 
-[Guía de instalación, diferencias y pruebas de las ocho previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
+[Guía de instalación, diferencias y pruebas de las nueve previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
 
 ## Probar Ecosistema IA y Motor Narrativo en un minuto
 
