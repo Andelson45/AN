@@ -34,8 +34,12 @@ Cada descarga contiene un proyecto independiente con código fuente, demo, prueb
 | 5.3 Previa 1 | Taller de animación 2D y 3D. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_3_Previa_1_Completo.zip) |
 | 5.4 Previa 1 | Enemigos, jefes y puntos de control. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_4_Previa_1_Completo.zip) |
 | 5.5 Previa 1 | Taller de cambios por escrito, con vista previa y deshacer. | [7z con ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_5_Previa_1_Completo_ZIP_Original.7z) |
+| 5.6 Previa 1 | Costa y navegación 2D. | [7z con ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_6_Previa_1_Completo_ZIP_Original.7z) |
+| 5.7 Previa 1 | Música y sonido adaptable. | [7z con ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_7_Previa_1_Completo_ZIP_Original.7z) |
+| 5.8 Previa 1 | Oleaje, viento y deriva. | [7z con ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_8_Previa_1_Completo_ZIP_Original.7z) |
+| 5.9 Previa 1 | Taberna, bodega y comercio. | [7z con ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_9_Previa_1_Completo_ZIP_Original.7z) |
 
-[Guía de instalación, diferencias y pruebas de las doce previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
+[Guía de instalación, diferencias y pruebas de las dieciséis previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2. Para las descargas en 7z, extrae primero el ZIP original y luego descomprímelo.
 
 ## Probar Ecosistema IA y Motor Narrativo en un minuto
 
