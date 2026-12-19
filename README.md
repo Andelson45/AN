@@ -25,8 +25,11 @@ Cada descarga contiene un proyecto independiente con código fuente, demo, prueb
 | 4.0 Previa 1 | Instalador y control directo del editor. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_4_0_Previa_1_Godot_Portable.zip) |
 | 4.1 Previa 1 | Estudio rápido y personajes 2D/3D. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_1_Previa_1_Completo.zip) |
 | 4.2 Previa 1 | Taller visual de misiones y guardado local. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_2_Previa_1_Completo.zip) |
+| 4.3 Previa 1 | Constructor visual de niveles 2D lateral, 2D superior y 3D. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_3_Previa_1_Completo.zip) |
+| 4.4 Previa 1 | Aventuras de hasta ocho niveles con progreso entre capítulos. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_4_Previa_1_Completo.zip) |
+| 4.5 Previa 1 | Diálogos ramificados que cambian lo que ocurre en el nivel. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_5_Previa_1_Completo.zip) |
 
-[Guía de instalación, diferencias y pruebas de las tres previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
+[Guía de instalación, diferencias y pruebas de las seis previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
 
 ## Probar Ecosistema IA y Motor Narrativo en un minuto
 
