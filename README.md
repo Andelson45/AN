@@ -18,6 +18,16 @@ Cada descarga contiene un proyecto independiente con código fuente, demo, prueb
 
 **La versión 1.2 amplía Memoria 1.1.** Física 1.1 se mantiene por separado. Todas las ediciones usan `addons/motor_vivo/` y el mismo AutoLoad. Elige una por proyecto y extrae cada descarga en una carpeta distinta.
 
+## Motor Vivo Studio 4 · Versiones previas
+
+| Versión | Qué puedes probar | Descarga |
+|---|---|---|
+| 4.0 Previa 1 | Instalador y control directo del editor. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_4_0_Previa_1_Godot_Portable.zip) |
+| 4.1 Previa 1 | Estudio rápido y personajes 2D/3D. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_1_Previa_1_Completo.zip) |
+| 4.2 Previa 1 | Taller visual de misiones y guardado local. | [ZIP original](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_4_2_Previa_1_Completo.zip) |
+
+[Guía de instalación, diferencias y pruebas de las tres previas](https://github.com/Andelson45/AN/tree/motor-vivo-studio-4-previas). Son kits independientes para Godot 4.8, no parches sobre la edición 1.2.
+
 ## Probar Ecosistema IA y Motor Narrativo en un minuto
 
 1. Abre el gestor de proyectos de Godot 4.8 e importa el archivo `project.godot` de la raíz.
