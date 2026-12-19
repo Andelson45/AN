@@ -1,6 +1,6 @@
-# Motor Vivo Studio · Previas 4.0 a 5.5
+# Motor Vivo Studio · Previas 4.0 a 5.9
 
-Doce kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.5 Previa 1**: incluye el Taller de cambios con vista previa, además de las herramientas de las previas anteriores.
+Dieciséis kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, no un parche. Si es tu primera prueba, empieza por **5.9 Previa 1**: reúne el taller de cambios con vista previa, navegación 2D, audio adaptable y el nuevo laboratorio de taberna y comercio. No modifica otros proyectos.
 
 ## Descargas
 
@@ -18,6 +18,10 @@ Doce kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, 
 | 5.3 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_3_Previa_1_Completo.zip) | 10.65 MiB | Taller de animación 2D y 3D |
 | 5.4 Previa 1 | [Descargar ZIP](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_4_Previa_1_Completo.zip) | 11.47 MiB | Enemigos, jefes y puntos de control |
 | 5.5 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_5_Previa_1_Completo_ZIP_Original.7z) | 9.01 MiB | Taller de cambios por escrito, con vista previa y deshacer |
+| 5.6 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_6_Previa_1_Completo_ZIP_Original.7z) | 9.03 MiB | Costa y navegación 2D |
+| 5.7 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_7_Previa_1_Completo_ZIP_Original.7z) | 9.46 MiB | Música y sonido adaptable |
+| 5.8 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_8_Previa_1_Completo_ZIP_Original.7z) | 9.47 MiB | Oleaje, viento y deriva |
+| 5.9 Previa 1 | [Descargar 7z (contiene el ZIP original)](https://github.com/Andelson45/AN/raw/refs/heads/motor-vivo-studio-4-previas/descargas/Motor_Vivo_Studio_5_9_Previa_1_Completo_ZIP_Original.7z) | 9.48 MiB | Taberna, bodega y comercio |
 
 
 ## 4.0 Previa 1 · Instalador y control directo
@@ -88,10 +92,32 @@ Doce kits independientes para **Godot 4.8**. Cada ZIP es una versión completa, 
 
 La descarga 5.5 viene en un **.7z**. Extrae ese archivo para obtener `Motor_Vivo_Studio_5_5_Previa_1_Completo.zip`, intacto, y después descomprime el ZIP. SHA-256 del ZIP interior: `a8d1e63ebf116cfa76361bc3de813da777c3a679206134c6d3340fcb344c8f0c`.
 
+## 5.6 Previa 1 · Costa y navegación 2D
+- Barca con embarque y desembarque, colisiones de orilla y un recorrido entre Puerto Brezo y la Isla de Luz. El anclaje atenúa la copa de los árboles al pasar por detrás, pero mantiene la sombra y la colisión del tronco.
+- Prueba: **F5 → Herramientas → Probar costa 2D**. Usa **E** en el muelle. No añade navegación 3D ni combate naval.
+- Guía del paquete: `PRUEBAS_56.md`. SHA-256 del ZIP interior: `286d6884e0fd28c91551e074b7e152be2e108fe11202fcd817a43df4f8acdbd8`.
+
+## 5.7 Previa 1 · Música y sonido adaptable
+- Director sonoro local: cuatro temas en bucle, viento, lluvia y efectos. La mezcla responde al contexto; el sonido de conversación no es voz.
+- Prueba: **F5 → Herramientas → Probar música y sonido**. Alterna Camino, Refugio, Temporal y Alerta, y prueba los volúmenes por separado.
+- Guía del paquete: `PRUEBAS_57.md`. SHA-256 del ZIP interior: `424046d5fb15f97da318eb4fa40a8cf22364b2e0440584300d749ba4c109ad2d`.
+
+## 5.8 Previa 1 · Oleaje, viento y deriva
+- Modelo marítimo 2D: la barca deriva, cabecea y deja espuma según exposición y temporal. No es una simulación oceánica en 3D.
+- Prueba: **F5 → Herramientas → Probar costa 2D**. Pulsa **L** para alternar tiempo claro y temporal y **V** para invertir el viento.
+- Guía del paquete: `PRUEBAS_58.md`. SHA-256 del ZIP interior: `629c5d783b7928ebc5c93899b294a204ccb9c72af4fa3026d63e08cb93a9c0c4`.
+
+## 5.9 Previa 1 · Taberna, bodega y comercio
+- Elabora cerveza o sidra con el reloj del juego, compara precios en tres lonjas y despacha mercancía con flete y demora por temporal. El guardado pertenece a la muestra, no a Mareas.
+- Prueba: **F5 → Herramientas → Probar taberna y comercio**. Pulsa **Reabastecer para la prueba**, elabora una bebida, adelanta el tiempo y prueba guardar y recuperar. Las recetas y las horas son simuladas.
+- Guía del paquete: `PRUEBAS_59.md`. SHA-256 del ZIP interior: `4cecb3fd72887371daa291b81d638af8aea446fa88dbbddc1f13e64260bacb5f`.
+
+Las descargas 5.6 a 5.9 se entregan en **.7z**. Extrae primero el .7z para obtener el ZIP original intacto y luego extrae ese ZIP en una carpeta nueva.
+
 ## Instalación
 Descomprime cada versión en una carpeta distinta. Importa **MotorVivoUniversal/project.godot** con tu Godot 4.8 y pulsa **F5** para abrir el laboratorio. Si vas a instalar el complemento, usa **INSTALAR_MOTOR_VIVO.cmd** o el proyecto de la carpeta **Instalador**, y elige primero una **copia** del juego. No se incluyen el ejecutable de Godot ni los modelos de voz.
 
 ## Verificación
-Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_55.md** dentro de los paquetes documentan las pruebas anteriores en Godot 4.8, Linux y sin ventana. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
+Se comprobó la integridad de los ZIP. Los informes **PRUEBAS_40.md** a **PRUEBAS_59.md** dentro de los paquetes describen el alcance, cómo probar cada versión y las comprobaciones documentadas. Esta publicación verifica los archivos descargables; no vuelve a ejecutar los ensayos de Godot ni verifica la interfaz en Windows. La revisión visual en Windows, los proveedores de IA reales y la integración en un proyecto de producción requieren pruebas por separado. Estas previas no son juegos terminados.
 
 La integridad del contenido coincide con el manifiesto interno de cada kit. Las sumas SHA‑256 de los archivos descargables están en [SHA256SUMS.txt](SHA256SUMS.txt).
