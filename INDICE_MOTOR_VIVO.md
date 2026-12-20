@@ -1,9 +1,22 @@
 # Motor Vivo · índice de versiones
 
-## Descargas verificadas
-- [Universal 0.1–1.2](https://github.com/Andelson45/AN#motor-vivo-universal-para-godot-48): 0.1.0, 1.0.0, 1.1 Memoria, 1.1 Física y 1.2.0.
-- [Studio 4.0–5.9](https://github.com/Andelson45/AN/blob/motor-vivo-studio-4-previas/README.md): 16 kits publicados con explicación y pruebas por versión.
+| Versión | Dónde verla | Qué aporta |
+|---|---|---|
+| Universal 0.1.0–1.2.0 | [Cinco ediciones y manuales](https://github.com/Andelson45/AN#motor-vivo-universal-para-godot-48) | Base, memoria, físicas y mundo vivo. |
+| Universal 1.5 | [Fuentes históricas](historico/Motor_Vivo_1_5_Fuentes.zip.base64) | Personajes y aldeas. Código del complemento, sin activos ni escenarios privados. |
+| Studio 3.1 | [Fuentes históricas](historico/Motor_Vivo_3_1_Fuentes.zip.base64) | Taller integrado y controles. Código del complemento, sin el kit externo ni binarios. |
+| Studio 4.0–5.9 | [16 ediciones explicadas y descargas](https://github.com/Andelson45/AN/blob/motor-vivo-studio-4-previas/README.md) | Herramientas del editor, acciones 2D/3D, diálogos, inventario, audio y comercio. |
+| U0.19 | [Módulos fuente](modulos/u019) · [Taller y pruebas](addons/mvu_taller) | Población por distancia, expedientes ficticios, reparto persistente, respaldo alterno y modificación de vehículos. |
 
-Motor Vivo U0.19 amplía la población por distancia, expedientes ficticios, reparto de misiones y guardado con respaldo. Su taller añade color RGB, acabado, llantas, kit visual, desgaste y reparación. Los proyectos completos con el mapa de Mareas y sus personajes, vehículos y otros modelos se mantienen privados.
+El **taller** acepta pintura RGB o paleta, acabado, llantas y kit de carrocería. Mantiene una ficha por vehículo, acepta reparación y rechaza órdenes viejas por número de revisión. La integración del juego decide si el vehículo está detenido y autorizado.
 
-Los hitos 1.3–1.5, 2.0–2.4 y 3.0–3.1 no figuran arriba como instaladores públicos independientes. Las fuentes parciales que se publiquen por separado no sustituyen un proyecto Godot completo.
+### Recuperar los ZIP históricos
+
+Los archivos terminan en `.zip.base64`. Descarga cada archivo desde **Raw**. En Windows, desde PowerShell en esa carpeta:
+
+```powershell
+$n = 'Motor_Vivo_1_5_Fuentes'
+[IO.File]::WriteAllBytes("$n.zip",[Convert]::FromBase64String([IO.File]::ReadAllText("$n.zip.base64")))
+```
+
+Repite cambiando `1_5` por `3_1`. Son recuperaciones históricas de **fuentes**, no instaladores. No incluyen juegos, modelos, personajes, vehículos, sonidos ni guardados privados. Los paquetes separados correspondientes a 1.3–1.4, 2.0–2.4 y 3.0 no están verificados como descargas públicas independientes.
