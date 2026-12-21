@@ -1,0 +1,7 @@
+# Laboratorio 7: encuentros nocturnos opcionales
+El banco usa el mismo módulo de política presente en la entrega del juego. Simula la decisión con fichas de ejemplo (no son un inventario del juego), sin instanciar enemigos, resolver rutas, variar el mapa, guardar partidas ni accionar una IA de combate. Las coordenadas son de laboratorio. No requiere instalar plugins.
+
+## Integración
+Copia `addons/motor_vivo_nocturnos/politica.gd` a un proyecto Godot 4 y crea una instancia por mundo. Registra lugares opcionales con identificador estable, perfil propio, posición mundial y bioma. Llama a `hora(horas)` y consulta `candidato(posicion, bioma, exterior, desbloqueo, zona_segura)` antes de `reservar(id)`. Registrar no genera nada y consultar no consume un sitio. Si no hay candidato no fuerces la reserva: la política no valida por sí sola la última posición, el progreso ni la seguridad en `reservar`. Finaliza la sesión con `liberar(id)` después de retirar el encuentro. El juego conserva la responsabilidad de cerrar sesiones al salir o al cambiar el contexto. El amanecer por sí solo no retira el encuentro activo.
+
+Ventana: 20:00 incluido a 05:00 excluido. El candidato más cercano se considera entre 17 y 55 m (inclusive, distancia 3D), en el mismo bioma. Se permite sólo uno activo; regresar al día y volver a la noche restablece el historial. No hay encuentros obligatorios, selección aleatoria ni aparición global.

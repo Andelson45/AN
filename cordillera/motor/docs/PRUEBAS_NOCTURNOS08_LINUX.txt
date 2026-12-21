@@ -1,0 +1,80 @@
+Godot 4.8 oficial, Linux, headless. No se evaluaron Windows, GPU, navegación de NPC ni tiempo de cuadro.
+
+== nocturnos08 ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK registra sitio persistente
+OK rechaza duplicado
+OK identificador y perfil obligatorios
+OK bioma obligatorio y coordenadas finitas
+OK admite más lugares y biomas
+OK de día no propone ni reserva
+OK límites de media noche y amanecer
+OK normaliza ciclos; entrada no finita conserva estado
+OK límite inferior exacto
+OK límite superior y distancia vertical
+OK elige el más cercano entre dos válidos
+OK distingue biomas; no genera candidatos globales
+OK rechaza posición inválida
+OK interior, progreso y zona segura
+OK modo deshabilitado
+OK consultar no consume; desconoce fichas inexistentes
+OK una reserva activa como máximo
+OK libera sólo el activo; no se repite esa noche
+OK cruzar medianoche no renueva visitas
+OK entra en una nueva noche y permite repetir
+OK entrada 7 en menú real
+OK el atajo abre de día
+OK reloj habilita un sitio
+OK zona segura desactiva reserva
+OK botón reserva
+OK botón libera sin reabrir esa noche
+OK selector cambia de bioma
+OK costa sin sitio sigue libre
+OK Esc vuelve al menú y restaura el foco en 7
+MOTOR NOCTURNOS08 total=29 fallos=0
+
+== enlaces07 ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK lanzador mantiene los laboratorios y ofrece Enlaces
+OK no sustituye IDs ni confunde llegada y amarre
+OK rechaza el amarre aunque se etiquete como llegada
+OK rechaza origen ausente y bucles al mismo punto
+OK interacción por proximidad 3D con datos finitos
+OK impide llegada sobre agua sin apoyo
+OK llegada plana con apoyo y espacio para la cápsula
+OK obstáculo elevado invalida la llegada aunque haya suelo
+OK un enlace inseguro no cambia posición ni estado
+OK viaje seguro después de liberar la llegada
+OK vuelta segura en el sentido inverso
+OK una escena retirada no deja un enlace utilizable
+ENLACES07 12/12
+
+== recorridos06 ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK nuevo perfil local separado
+OK quinta entrada F5 visible
+OK tecla 5 abre el lab del menú auténtico
+NORMAL ancho=3.32000006357829 despeje=inf firmes=32/32
+OK paso normal está marcado obligatorio sin inventarle requisito
+OK plataforma real sin huecos; ancho ~3.40 m; ningún techo hasta 6 m
+OK salto opcional conserva requisito y falta real de soporte
+PLANEO huecos=12 firmes=20/32
+OK planeo opcional no se valida automáticamente como caminable
+HUECO ancho=0.96999979019165 despeje=1.12999999523163
+OK hueco bajo: medidas físicas de dintel y jambas
+OK sondeo señala discrepancia de diseño sin atribuirla a un hueco de piso
+OK habilidad suministrada es consulta, nunca persistencia ni concesión
+OK id estable registrado una sola vez, usa vectores declarativos
+OK ruta obligatoria advierte requisito no confirmado, incluso con requisitos vacíos
+OK rechaza definición inválida sin alterar catálogo
+OK no concede medidas con máscara vacía
+OK sondeo no mueve marcadores ni crea un actor
+OK Esc vuelve al menú y enfoca el quinto lab
+OK laboratorio anterior 1 sigue arrancando
+OK laboratorio anterior 2 sigue arrancando
+OK laboratorio anterior 3 sigue arrancando
+OK laboratorio anterior 4 sigue arrancando
+MOTOR RECORRIDOS06 total=20 fallos=0

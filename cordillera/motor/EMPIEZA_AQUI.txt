@@ -1,0 +1,15 @@
+MOTOR VIVO · LABORATORIOS CORDILLERA 0.8 · EDICIÓN LIGERA
+Jhey Estudio DR / Cordillera de los Nudos
+
+1. Extrae el ZIP en una carpeta nueva.
+2. En Godot 4.8, importa project.godot y pulsa F5.
+3. Pulsa 7 o «Encuentros nocturnos opcionales». Esc vuelve al menú.
+4. Mueve la hora de 12 a 22; elige Herbazal a 30 m. Reserva y finaliza.
+   El sitio no vuelve a ofrecerse esa noche. Dunas tiene un lugar distinto;
+   Costa no tiene ninguno. Prueba Zona segura, Interior y Progreso.
+   Volver al día y a la noche reinicia las visitas.
+
+Los laboratorios 1 Desierto, 2 Flora, 3 Río y terreno, 4 Mareas,
+5 Recorridos y 6 Enlaces siguen en el menú. Este ZIP no es el juego
+Cordillera ni el editor completo; no sustituye otras entregas ni partidas.
+Lee docs/NOCTURNOS08.md para la API y el alcance real.

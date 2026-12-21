@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK lanzador mantiene los laboratorios y ofrece Enlaces
+OK no sustituye IDs ni confunde llegada y amarre
+OK rechaza el amarre aunque se etiquete como llegada
+OK rechaza origen ausente y bucles al mismo punto
+OK interacción por proximidad 3D con datos finitos
+OK impide llegada sobre agua sin apoyo
+OK llegada plana con apoyo y espacio para la cápsula
+OK obstáculo elevado invalida la llegada aunque haya suelo
+OK un enlace inseguro no cambia posición ni estado
+OK viaje seguro después de liberar la llegada
+OK vuelta segura en el sentido inverso
+OK una escena retirada no deja un enlace utilizable
+ENLACES07 12/12
+
+Regresión de Recorridos 06 y de los cuatro laboratorios anteriores: 20/20.

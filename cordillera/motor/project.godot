@@ -1,0 +1,17 @@
+config_version=5
+
+[application]
+config/name="Motor Vivo | Laboratorios Cordillera 0.8"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Motor_Vivo_Laboratorios_Cordillera08Nocturnos"
+run/main_scene="res://demo/estudio_rapido.tscn"
+config/features=PackedStringArray("4.8","GL Compatibility")
+
+[display]
+window/size/viewport_width=1120
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
